@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: robot-management-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./robot_management.db
+      - SECRET_KEY=your-secret-key-change-in-production
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+    restart: unless-stopped
